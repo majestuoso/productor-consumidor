@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Productor-Consumidor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h2>🛠️ Simulador Productor-Consumidor</h2>
+
+  <label><input type="checkbox" id="modoSinMutex" /> Desactivar Mutex</label>
+
+  <input type="text" id="pedido" maxlength="25" placeholder="Pedido (máx. 25 letras)" />
+  <button onclick="producir()">Producir</button>
+  <button onclick="consumir()">Consumir</button>
+
+  <!-- Zona de simulación con productores y consumidores en columnas -->
+  <div class="zona-simulacion">
+    <!-- Productores en columna -->
+    <div class="columna-personajes">
+      <div class="personaje">
+        <div id="productor" class="emoji">🧑‍🌾</div>
+        <div>Productor 1</div>
+      </div>
+      <div class="personaje">
+        <div id="productor2" class="emoji">🧑‍🌾</div>
+        <div>Productor 2</div>
+      </div>
+    </div>
+
+    <!-- Caja central -->
+    <div class="caja">
+      <div id="pedidoAnimado" class="pedido"></div>
+      <div id="bufferVisual" class="buffer"></div>
+      <div id="estadoBuffer" class="estado-buffer"></div>
+     <div id="listaPedidos" class="lista-pedidos"></div>
+
+    </div>
+
+    <!-- Consumidores en columna -->
+    <div class="columna-personajes">
+      <div class="personaje">
+        <div id="consumidor" class="emoji">🧑‍🔧</div>
+        <div>Consumidor 1</div>
+      </div>
+      <div class="personaje">
+        <div id="consumidor2" class="emoji">🧑‍🔧</div>
+        <div>Consumidor 2</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Semáforos -->
+  <div class="semaforos">
+    <div id="semaforo-productor" class="semaforo">🟢 Productor</div>
+    <div id="semaforo-consumidor" class="semaforo">🟢 Consumidor</div>
+  </div>
+
+  <!-- Diagrama de pasos -->
+  <div class="flujo-grafico">
+    <div id="paso0" class="bloque acquire">🔒 sem_acquire(&Mutex)</div>
+    <div id="paso1" class="bloque mutex">🔒 Mutex</div>
+    <div id="paso2" class="bloque">🔒 Entra a sección crítica</div>
+    <div id="paso3" class="bloque">📦 Búfer actualizado</div>
+    <div id="paso4" class="bloque release">🔓 Sem_release(&Mutex)</div>
+    <div id="paso5" class="bloque">🔓 Sale de sección crítica</div>
+  </div>
+
+  <!-- Flujo textual -->
+  <h4>📜 Flujo de ejecución:</h4>
+  <div id="flujoPasos" class="flujo-grid"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

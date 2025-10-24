@@ -1,0 +1,174 @@
+body {
+  font-family: sans-serif;
+  padding: 20px;
+}
+
+input, button {
+  margin-right: 10px;
+  padding: 5px 10px;
+}
+
+.zona-simulacion {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.personaje {
+  text-align: center;
+}
+
+.emoji {
+  font-size: 2rem;
+  transition: transform 0.5s ease;
+}
+.mover-productor {
+  transform: translateX(120px);
+}
+.mover-productor2 {
+  transform: translateX(120px);
+}
+
+
+.caja {
+  font-size: 2rem;
+  margin: 0 20px;
+}
+
+.buffer {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.celda-buffer {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  text-align: center;
+  line-height: 40px;
+  font-weight: bold;
+  color: white;
+}
+
+.libre {
+  background-color: green;
+}
+
+.ocupada {
+  background-color: magenta;
+}
+
+.flujo-grafico {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.bloque {
+  width: 160px;
+  height: 50px;
+  border-radius: 6px;
+  background-color: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-align: center;
+  transition: background-color 0.4s ease;
+  border: 2px solid #999;
+}
+
+.activo {
+  background-color: #4caf50;
+  color: white;
+}
+
+.acquire {
+  background-color: orange;
+}
+
+.release {
+  background-color: #fff176;
+}
+
+.mutex {
+  background-color: #b39ddb;
+}
+
+.flujo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.flujo-grid div {
+  background: #eee;
+  padding: 6px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.pedido-animado {
+  position: absolute;
+  top: 160px;
+  left: 100px;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: transform 0.8s ease;
+}
+.mover-productor {
+  transform: translateX(120px);
+}
+
+.mover-consumidor {
+  transform: translateX(-120px);
+}
+.mover-consumidor {
+  transform: translateX(-120px);
+}
+.mover-consumidor2 {
+  transform: translateX(-100px);
+}
+
+.semaforos {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.semaforo {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  background-color: #eee;
+  transition: background-color 0.4s ease;
+}
+
+.semaforo-activo {
+  background-color: #4caf50;
+  color: white;
+}
+
+.semaforo-bloqueado {
+  background-color: red;
+  color: white;
+}
+.lista-pedidos {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #333;
+}
